@@ -1,5 +1,7 @@
 export function notFound(req, res, next) {
-  res.status(404).json({ success: false, message: `Route not found: ${req.originalUrl}`, errors: [] });
+  res
+    .status(404)
+    .json({ success: false, message: `Route not found: ${req.originalUrl}`, errors: [] });
 }
 
 export function errorHandler(error, req, res, next) {
@@ -16,9 +18,10 @@ export function errorHandler(error, req, res, next) {
   }
   res.status(statusCode).json({
     success: false,
-    message: process.env.NODE_ENV === 'production' && statusCode === 500
-      ? 'An unexpected error occurred'
-      : error.message,
+    message:
+      process.env.NODE_ENV === 'production' && statusCode === 500
+        ? 'An unexpected error occurred'
+        : error.message,
     errors: error.errors || [],
   });
 }

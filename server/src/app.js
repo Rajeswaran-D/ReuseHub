@@ -20,7 +20,9 @@ app.use(express.urlencoded({ extended: true }));
 if (process.env.NODE_ENV !== 'test') app.use(morgan('dev'));
 app.use('/api/auth', rateLimit({ windowMs: 15 * 60 * 1000, limit: 100 }));
 
-app.get('/api/health', (req, res) => res.json({ success: true, message: 'Reuse Hub API is running' }));
+app.get('/api/health', (req, res) =>
+  res.json({ success: true, message: 'Reuse Hub API is running' }),
+);
 app.use('/api/auth', authRoutes);
 app.use('/api/items', itemRoutes);
 app.use('/api/exchange-requests', requestRoutes);

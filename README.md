@@ -1,37 +1,82 @@
 # Campus Reuse Hub
 
-A campus-based reuse platform where students can donate, exchange, or sell items to one another. MongoDB is the single source of truth for users, listings, requests, notifications, dashboards, and impact figures.
+Campus Reuse Hub helps students donate, exchange, and sell items within their campus community. The
+application uses MongoDB as the source of truth for accounts, listings, requests, notifications,
+and impact data.
 
-## Stack
+## Features
 
-- React, Vite, Tailwind CSS, React Router, Axios, Lucide React
-- Node.js, Express, Mongoose, MongoDB
-- JWT authentication and bcrypt password hashing
+- Student registration and profiles, including course, department, year, and contact details
+- Item listings and discovery by category, condition, listing type, and search
+- Donation, exchange, and sale listings, with prices for items that are for sale
+- Exchange requests, community requests, notifications, and dashboards
+- Administrative review tools
 
-## Run locally
+## Technology
 
-1. Install dependencies:
-   ```bash
+- **Client:** React, Vite, Tailwind CSS, React Router, Axios, and Lucide React
+- **API:** Node.js, Express, and Mongoose
+- **Database:** MongoDB
+- **Authentication:** JWT and bcrypt password hashing
+
+## Prerequisites
+
+- Node.js and npm
+- MongoDB running locally or a MongoDB Atlas connection
+
+## Getting started
+
+1. Install the root, client, and server dependencies:
+
+   ```sh
    npm install
    npm install --prefix client
    npm install --prefix server
    ```
-2. Copy `.env.example` to `server/.env` and set `MONGODB_URI` and a long random `JWT_SECRET`.
-3. Start MongoDB locally or provide a MongoDB Atlas connection.
-4. Start the API and frontend:
-   ```bash
+
+2. Create the server environment file and configure it:
+
+   ```powershell
+   Copy-Item .env.example server/.env
+   ```
+
+   Set `MONGODB_URI` to your MongoDB connection string and replace `JWT_SECRET` with a long,
+   randomly generated secret. `PORT` and `CLIENT_URL` can also be adjusted as needed.
+
+3. Start MongoDB, then run the client and API together from the repository root:
+
+   ```sh
    npm run dev
    ```
-5. Open `http://localhost:5173`. The API health check is `http://localhost:5000/api/health`.
+
+4. Open [http://localhost:5173](http://localhost:5173). The API health check is available at
+   [http://localhost:5000/api/health](http://localhost:5000/api/health).
+
+## Useful commands
+
+| Command                        | Description                                  |
+| ------------------------------ | -------------------------------------------- |
+| `npm run dev`                  | Start the client and API in development mode |
+| `npm run build`                | Create a production client build             |
+| `npm start`                    | Start the API                                |
+| `npm run lint --prefix client` | Lint the client                              |
+| `npm test --prefix server`     | Run the server tests                         |
+| `npm run format`               | Format supported project files               |
+| `npm run format:check`         | Check formatting without changing files      |
 
 ## Seed data
 
-Run `npm run seed --prefix server` to reset the local Reuse Hub database with example campus accounts, student profiles, items, requests, notifications, and a report. Seed account password: `Campus123!`. Do not use the demo password or seed script against a production database.
+Run `npm run seed --prefix server` to reset the configured database with example accounts,
+profiles, items, requests, notifications, and a report. The seed accounts use the password
+`Campus123!`. Use the seed script only with a disposable development database, never production.
 
-## Main capabilities
+## Project layout
 
-- Student registration and profiles with roll number, department, course, year, and phone
-- Item creation and discovery by category, condition, listing type, and search
-- Donation, exchange, and selling listings; selling listings include a price
-- Sort by newest, name, or price
-- Exchange requests, community request board, notifications, dashboards, and admin review
+```text
+client/       React application and client tooling
+server/       Express API, models, routes, and middleware
+docs/         Architecture, API, and testing notes
+```
+
+See the [API documentation](docs/api-documentation.md), [architecture notes](docs/architecture.md),
+and [testing guide](docs/testing.md) for more detail.
