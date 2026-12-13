@@ -19,6 +19,12 @@ and impact data.
 - **Database:** MongoDB
 - **Authentication:** JWT and bcrypt password hashing
 
+## AI-assisted development
+
+GitHub Copilot in VS Code (Code0) assisted with repository organization, formatting, and
+documentation updates. See [Code0 usage](docs/CODE0_USAGE.md) for the scope of assistance and
+verification notes.
+
 ## Prerequisites
 
 - Node.js and npm
@@ -41,7 +47,9 @@ and impact data.
    ```
 
    Set `MONGODB_URI` to your MongoDB connection string and replace `JWT_SECRET` with a long,
-   randomly generated secret. `PORT` and `CLIENT_URL` can also be adjusted as needed.
+   randomly generated secret. `PORT` and `CLIENT_URL` can also be adjusted as needed. Local `.env`
+   files are ignored by Git; never commit secrets or replace the shareable `.env.example` with real
+   credentials.
 
 3. Start MongoDB, then run the client and API together from the repository root:
 
@@ -54,15 +62,15 @@ and impact data.
 
 ## Useful commands
 
-| Command                        | Description                                  |
-| ------------------------------ | -------------------------------------------- |
-| `npm run dev`                  | Start the client and API in development mode |
-| `npm run build`                | Create a production client build             |
-| `npm start`                    | Start the API                                |
-| `npm run lint --prefix client` | Lint the client                              |
-| `npm test --prefix server`     | Run the server tests                         |
-| `npm run format`               | Format supported project files               |
-| `npm run format:check`         | Check formatting without changing files      |
+| Command                | Description                                  |
+| ---------------------- | -------------------------------------------- |
+| `npm run dev`          | Start the client and API in development mode |
+| `npm run build`        | Create a production client build             |
+| `npm start`            | Start the API                                |
+| `npm run lint`         | Lint the client                              |
+| `npm test`             | Run the server tests                         |
+| `npm run format`       | Format supported project files               |
+| `npm run format:check` | Check formatting without changing files      |
 
 ## Seed data
 
@@ -73,9 +81,21 @@ profiles, items, requests, notifications, and a report. The seed accounts use th
 ## Project layout
 
 ```text
-client/       React application and client tooling
-server/       Express API, models, routes, and middleware
-docs/         Architecture, API, and testing notes
+client/
+  src/
+    components/layout/  Shared application shell
+    context/            Authentication context and hook
+    pages/              Route-level screens
+    services/           API client
+server/
+  src/
+    config/              Database connection
+    middleware/          Authentication and error handling
+    models/              Mongoose schemas
+    routes/              API endpoints and handlers
+    utils/               Shared server helpers
+  test/                  Database-independent API smoke tests
+docs/                    Architecture, API, testing, and AI-use notes
 ```
 
 See the [API documentation](docs/api-documentation.md), [architecture notes](docs/architecture.md),

@@ -22,13 +22,21 @@ export default function ExplorePage() {
     listingType: '',
     sort: 'newest',
   });
-  const [loading, setLoading] = useState(true);
+  const [loadedFilters, setLoadedFilters] = useState(null);
+  const loading = loadedFilters !== filters;
   useEffect(() => {
-    setLoading(true);
+    let active = true;
     api
       .get('/items', { params: filters })
-      .then(({ data }) => setItems(data.data.items))
-      .finally(() => setLoading(false));
+      .then(({ data }) => {
+        if (active) setItems(data.data.items);
+      })
+      .finally(() => {
+        if (active) setLoadedFilters(filters);
+      });
+    return () => {
+      active = false;
+    };
   }, [filters]);
   return (
     <div className="mx-auto max-w-7xl px-6 py-10">

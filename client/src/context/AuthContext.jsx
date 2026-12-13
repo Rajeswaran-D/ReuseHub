@@ -1,7 +1,7 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import api from '../services/api';
+import AuthContext from './auth-context';
 
-const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
     try {
@@ -10,33 +10,30 @@ export function AuthProvider({ children }) {
       return null;
     }
   });
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => Boolean(localStorage.getItem('reusehub_token')));
+
+  const logout = useCallback(() => {
+    localStorage.removeItem('reusehub_token');
+    localStorage.removeItem('reusehub_user');
+    setUser(null);
+  }, []);
 
   useEffect(() => {
     const token = localStorage.getItem('reusehub_token');
-    if (!token) {
-      setLoading(false);
-      return;
-    }
+    if (!token) return;
     api
       .get('/auth/me')
       .then(({ data }) => setUser(data.data))
-      .catch(() => logout())
+      .catch(logout)
       .finally(() => setLoading(false));
-  }, []);
+  }, [logout]);
 
   const login = (data) => {
     localStorage.setItem('reusehub_token', data.token);
     localStorage.setItem('reusehub_user', JSON.stringify(data.user));
     setUser(data.user);
   };
-  const logout = () => {
-    localStorage.removeItem('reusehub_token');
-    localStorage.removeItem('reusehub_user');
-    setUser(null);
-  };
   return (
     <AuthContext.Provider value={{ user, loading, login, logout }}>{children}</AuthContext.Provider>
   );
 }
-export const useAuth = () => useContext(AuthContext);

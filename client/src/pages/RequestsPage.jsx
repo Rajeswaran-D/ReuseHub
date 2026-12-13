@@ -1,15 +1,17 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import api from '../services/api';
 export default function RequestsPage({ type }) {
   const [requests, setRequests] = useState([]);
-  const load = () =>
-    api.get(`/exchange-requests/${type}`).then(({ data }) => setRequests(data.data));
+  const load = useCallback(
+    () => api.get(`/exchange-requests/${type}`).then(({ data }) => setRequests(data.data)),
+    [type],
+  );
   useEffect(() => {
     load();
-  }, [type]);
+  }, [load]);
   const update = async (id, status) => {
     await api.patch(`/exchange-requests/${id}/status`, { status });
-    load();
+    await load();
   };
   return (
     <div className="mx-auto max-w-5xl px-6 py-10">

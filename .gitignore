@@ -1,5 +1,8 @@
 node_modules/
+# Local environment files; keep the example template safe to share.
 .env
+.env.*
+!/.env.example
 dist/
 coverage/
 *.log
